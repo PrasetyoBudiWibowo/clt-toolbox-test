@@ -1,155 +1,153 @@
-# Feature Test Assignment
-
-## 1. Instructions
-
-- Clone or fork this repository.
-- Create a new branch: `{user}-assignment`.
-- Invite **@ikhsan017** and **@dhiaaziz** as collaborators.
-- Follow the setup instructions provided in the repository before running the project.
-
-## 2. Feature Requirements
-
-### Core Features (Main Criteria)
-
-- [ ] CRUD Suppliers
-- [ ] CRUD CLT Layups (nested under Supplier)
-- [ ] CRUD CLT Layers (nested under Layup)
-
-The structure should properly reflect the hierarchy:
-Supplier → Layups → Layers
-
-### Data Model (ERD)
-
-Below is the Entity Relationship Diagram (ERD) representing the data structure:
-
-![ERD](./erd-new.png)
-
-### Import / Export (Main Criteria)
-
-- [ ] **Export by Supplier**
-    - Must include: Supplier + all related Layups + all related Layers
-
-- [ ] **Import by Supplier**
-    - Must create and/or update Layups and Layers under the specified supplier
-
-Format is flexible (JSON / CSV / Excel, etc.). JSON format is completely acceptable.
-
-## 3. Feature: Conflict Resolution (Bonus – Important)
-
-During import, conflicts may occur when incoming data differs from existing records.
-
-### Conflict Detection Rules
-
-#### 1. Layup-Level Conflict
-
-If a layup with the same `name` already exists under the same supplier:
-
-- Treat it as the same layup candidate.
-- Do **not** automatically create a new layup.
-
-#### 2. Layer-Level Conflict
-
-If:
-
-- A layer with the same `layer_order` exists within that layup,
-- **AND** one or more fields differ (`thickness`, `width`, `angle`),
-
-→ This must be treated as a conflict.
+# CLT Toolbox Feature Test  
+**Prasetyo Budi Wibowo**
 
 ---
 
-### Required Conflict Handling
+## 📌 Deskripsi
 
-You must implement a clearly defined conflict resolution strategy.
+Project ini merupakan implementasi backend untuk Feature Test CLT Toolbox menggunakan Laravel.
 
-At minimum, support **one** of the following:
+Fitur yang dikembangkan meliputi:
+- CRUD data dengan relasi bertingkat
+- Import & Export data
+- Conflict resolution saat proses import
 
-- **Overwrite Existing**  
-  (Incoming data replaces current data)
-
-- **Skip Conflict**  
-  (Keep current data, ignore incoming change)
-
-- **Duplicate Layup**  
-  (Create a new layup with a suffix such as `name (imported)`)
-
-- **Reject Entire Import**  
-  (Abort and return a detailed conflict report)
+Struktur data:
+**Supplier → Layups → Layers**
 
 ---
 
-### Advanced Conflict Resolution (UI-Based – Bonus)
+## 🚀 Fitur yang Telah Dikerjakan
 
-For additional bonus points, implement a **manual conflict resolution interface** similar to GitHub merge conflict resolution.
+### ✅ Core Features
+- [x] CRUD Suppliers
+- [x] CRUD CLT Layups (nested under Supplier)
+- [x] CRUD CLT Layers (nested under Layup)
 
-Expected behavior:
+---
 
-- Display **Existing Version (Current Data)** and  
-  **Incoming Version (Imported Data)** side-by-side
-- Highlight field-level differences
-- Allow the user to choose:
-    - ✅ Keep Existing
-    - ✅ Accept Incoming
-- Support resolving conflicts one-by-one
-- Provide navigation (e.g., “1 of 3 discrepancies”)
+### 📦 Import / Export
 
-This may be implemented as:
+#### ✅ Export Supplier
+- Mengembalikan data:
+  - Supplier
+  - Semua Layups
+  - Semua Layers
 
-- A modal, or
-- A dedicated conflict resolution page.
+#### ✅ Import Supplier
+- Mendukung:
+  - Create data baru
+  - Update data existing
+- Format: JSON
 
-## 4. Design Reference
+---
 
-A design reference is available in Figma:
+### ⚠️ Conflict Resolution
 
-[Figma Design File](https://www.figma.com/design/odWJ887r00aslmSFPIHMCx/SPEC-Toolbox---Feature-Test?node-id=11001-35&t=XUggOaUUi9p8jGFG-1)
+Strategi yang digunakan:
 
-> The design is for reference only. Exact visual matching is not required.
+#### ✅ Overwrite Existing
+Jika terjadi konflik:
+- Data lama akan **ditimpa** dengan data baru
 
-## 5. Evaluation Criteria
+#### 🔍 Aturan Deteksi Conflict
 
-### Main Evaluation
+**Layup:**
+- Berdasarkan `name`
+- Jika sama → dianggap data yang sama
 
-- Correct implementation of the required features
+**Layer:**
+- Berdasarkan `layer_order`
+- Jika ada perbedaan (`thickness`, `width`, `angle`) → dianggap conflict
 
-### Bonus Evaluation
+#### 🧠 Penanganan Tambahan
+- Jika terdapat duplicate layer dengan `layer_order` sama:
+  - Data pertama diupdate
+  - Sisanya dihapus (cleanup)
 
-**Architecture & Design Patterns**
+---
 
-- Use Repository and/or Service pattern
-- Bind interfaces via a Service Provider
+## 🏗️ Arsitektur
 
-**Laravel Best Practices**
+Project ini menggunakan pendekatan:
 
-- Form Request validation
-- Policies or Gates for authorization
-- Proper use of Route Model Binding
-- Clean, maintainable code following Laravel conventions
+- **Service Pattern**
+  - Memisahkan business logic dari controller
+- Struktur clean & maintainable
+- Custom Artisan Command:
 
-**Automated Testing**
+Struktur utama:
+app/
+├── Http/Controllers/
+├── Services/
+└── Models/
 
-- Unit tests (validation, services, repositories)
-- Feature tests (CRUD and import/export flows)
+---
 
-**Additional Improvements**
+## ⚙️ Cara Menjalankan Project
 
-- Any meaningful enhancements will be considered positively
+1. Clone repository
+2. Install dependency:
+3. Copy file env:
+4. Generate key:
+5. Setup database di `.env`
+6. Jalankan migration:
+7. Jalankan server:
 
-## 6. Submission
 
-The deadline will be provided via email.  
-Please ensure submission within the specified timeframe.
+---
 
+## 🔗 Endpoint API Utama
 
-## 7. Demo
+### Supplier
+- GET `/api/suppliers`
+- POST `/api/suppliers`
+- GET `/api/suppliers/{id}`
+- PUT `/api/suppliers/{id}`
+- DELETE `/api/suppliers/{id}`
 
-Include one of the following with your submission:
+### Layup
+- GET `/api/suppliers/{supplier}/layups`
+- POST `/api/suppliers/{supplier}/layups`
 
-- A demo video (recommended), or
-- A live project link
+### Layer
+- GET `/api/layups/{layup}/layers`
+- POST `/api/layups/{layup}/layers`
 
-Ensure the demo clearly showcases:
+### Import / Export
+- GET `/api/suppliers/{id}/export`
+- POST `/api/suppliers/{id}/import`
 
-- CRUD functionality
-- Import / Export feature
-- Conflict resolution behavior
+---
+
+## 🎥 Demo
+
+Demo menampilkan:
+- CRUD Supplier, Layup, Layer
+- Export data
+- Import data
+- Conflict resolution (overwrite)
+
+---
+
+## 📄 Instruksi Asli (Ringkasan)
+
+- Clone / fork repository
+- Buat branch `{user}-assignment`
+- Kerjakan fitur:
+- CRUD Supplier, Layup, Layer
+- Import & Export
+- Conflict Resolution
+- Submit sesuai deadline
+
+---
+
+## 📝 Catatan
+
+Project ini dikembangkan dengan fokus pada:
+- Clean code
+- Maintainability
+- Scalability
+- Pemisahan logic (Service Layer)
+
+---
